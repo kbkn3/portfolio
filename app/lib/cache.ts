@@ -43,6 +43,8 @@ export async function fetchWithCache<T>(
 
   const cache = getWorkersCache()
   const cacheKey = new Request(`https://cache.internal/${CACHE_NAME}/${url}`)
+  // Cache API は stale-while-revalidate を解釈しないため、更新中も古い値を参照できる期間まで保持する。
+  const retention = options.maxAge + (options.staleWhileRevalidate ?? 0)
 
   // キャッシュを確認
   const cachedResponse = await cache.match(cacheKey)
@@ -68,7 +70,7 @@ export async function fetchWithCache<T>(
       const revalidatePromise = fetcher()
         .then(async (newData) => {
           if (options.shouldCache?.(newData) ?? true) {
-            await cacheResponse(cache, cacheKey, newData, options.maxAge)
+            await cacheResponse(cache, cacheKey, newData, retention)
           }
         })
         .catch(console.error)
@@ -81,7 +83,7 @@ export async function fetchWithCache<T>(
   // キャッシュがないか期限切れの場合は新規フェッチ
   const data = await fetcher()
   if (options.shouldCache?.(data) ?? true) {
-    await cacheResponse(cache, cacheKey, data, options.maxAge)
+    await cacheResponse(cache, cacheKey, data, retention)
   }
 
   return data
@@ -91,13 +93,13 @@ async function cacheResponse(
   cache: Cache,
   key: Request,
   data: unknown,
-  maxAge: number,
+  retention: number,
 ): Promise<void> {
   const response = new Response(JSON.stringify(data), {
     headers: {
       "Content-Type": "application/json",
-      Date: new Date().toISOString(),
-      "Cache-Control": `public, max-age=${maxAge}`,
+      Date: new Date().toUTCString(),
+      "Cache-Control": `public, max-age=${retention}`,
     },
   })
   await cache.put(key, response)
