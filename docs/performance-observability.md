@@ -15,6 +15,14 @@ React 19 の Pages 相当ビルドでは、同じ追加要素がある状態で 
 
 ## 変更前後の計測
 
+GitHub Actions の Performance は、対象コミットを本番モードで起動し、Lighthouse のモバイル設定で両ページを3回ずつ測る。コミット SHA が付いた成果物から JSON と HTML のレポートを取得できる。外部 API や画像の応答のばらつきも含むため、複数回の結果を確認して前後を比較する。
+
+手元では `npm run build` のあと、Chrome を使える環境で次を実行する。レポートは `build/lighthouse` に保存される。
+
+```sh
+npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun --config=lighthouserc.cjs
+```
+
 2026年12月1日、`26ed16e` と変更後の本番ビルドをローカルの同じ Node サーバーで起動し、Chromium で `/portfolio` を各3回測った。画面は390 × 844、東京タイムゾーン、CPU 4倍スロットリング、回線は遅延100 ms・下り200 KB/s。毎回新規ブラウザコンテキストを使用し、外部リソースへの通信は両方で遮断した。
 
 | 指標（中央値） | 変更前 | 変更後 |
@@ -26,6 +34,8 @@ React 19 の Pages 相当ビルドでは、同じ追加要素がある状態で 
 | 対象画像の初期転送量 | 1,323,669 B | 0 B |
 
 画像はスクロール後に読み込まれることを3回とも確認した。画像ファイル自体も 1,323,369 B から 602,464 B に縮小した。OG データの検証コードは、必要な API 応答が到着したときに読み込む。今回の試行では LCP の改善は確認できなかった。
+
+本番で圧縮転送しても約 240 KB あった favicon は、既存の 16、24、32、48 px のフレームを残し、ファイルを 305,554 B から 17,542 B に縮小した。
 
 - [Pages Functions のメトリクス](https://developers.cloudflare.com/pages/functions/metrics/)
 - [Pages Functions のデバッグとログ](https://developers.cloudflare.com/pages/functions/debugging-and-logging/)
