@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     title: "モダンジャン研究会HP",
     description: "モダンジャン研究会のHP",
-    image: "/projects/modern-jan.com_.png",
+    image: "/projects/modern-jan.com_.webp",
     serviceTitle: "サイトを見る",
     serviceUrl: "https://modern-jong.com",
     tags: ["WordPress", "PHP", "CSS"],

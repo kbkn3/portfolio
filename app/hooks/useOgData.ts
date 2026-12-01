@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ogDataSchema } from "~/lib/schemas"
 import type { OgData } from "~/lib/schemas"
 
 // クライアント側OGデータキャッシュ（セッション中有効）
@@ -49,6 +48,7 @@ export function useOgData(
         return
       }
       const rawData = await res.json()
+      const { ogDataSchema } = await import("~/lib/schemas")
       const parsed = ogDataSchema.safeParse(rawData)
       if (!parsed.success) {
         console.error("Invalid OG data response:", parsed.error)

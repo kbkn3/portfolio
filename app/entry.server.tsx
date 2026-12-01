@@ -5,9 +5,9 @@
  */
 
 import { isbot } from "isbot"
-// Cloudflare Workers環境との互換性のためbrowser版を使用
-// @ts-expect-error react-dom/server.browserに型定義がない
-import { renderToReadableStream } from "react-dom/server.browser"
+// React 19 の browser 版が使う MessageChannel は Pages Functions にない。
+// @ts-expect-error @types/react-dom は server.edge の型を提供していない。
+import { renderToReadableStream } from "react-dom/server.edge"
 import type { AppLoadContext, EntryContext } from "react-router"
 import { ServerRouter } from "react-router"
 

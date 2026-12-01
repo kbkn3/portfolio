@@ -27,11 +27,14 @@ export default function ProjectCard({
   return (
     <Card className="overflow-hidden bg-gray-800 hover:bg-gray-700 transition-colors border-0">
       <div className="relative aspect-video">
-        <img
-          src={image || "https://placeholder.pics/svg/1600x900"}
-          alt={title}
-          className="w-full h-full object-cover transition-transform hover:scale-105"
-        />
+        {image && (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform hover:scale-105"
+          />
+        )}
       </div>
       <CardContent className="px-4">
         <h3 className="font-normal text-lg text-white mb-2">{title}</h3>
