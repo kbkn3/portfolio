@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     title: "モダンジャン研究会HP",
     description: "モダンジャン研究会のHP",
-    image: "/projects/modern-jan.com_.png",
+    image: "/projects/modern-jan.com_.webp",
     serviceTitle: "サイトを見る",
     serviceUrl: "https://modern-jong.com",
     tags: ["WordPress", "PHP", "CSS"],
@@ -13,8 +13,7 @@ export const projects: Project[] = [
     title: "雀魂牌譜検討サポーター",
     description:
       "雀魂の牌譜検討で簡単にNAGAやmjai-reviewer(Mortal/Akochan)を利用するための非公式拡張機能",
-    image:
-      "https://github.com/kbkn3/MahjongSoul-review-supporter/blob/develop/imgs/Animation.gif?raw=true",
+    image: "/projects/mahjong-soul-review-supporter.webp",
     link: "https://github.com/kbkn3/MahjongSoul-review-supporter",
     articleTitle:
       "雀魂でもNAGA/Mortalでワンクリック牌譜検討！拡張機能リリースしました。",

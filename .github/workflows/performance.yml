@@ -1,0 +1,29 @@
+name: Performance
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .tool-versions
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun --config=lighthouserc.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: build/lighthouse
+          if-no-files-found: error

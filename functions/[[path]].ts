@@ -5,4 +5,18 @@ import { createPagesFunctionHandler } from "@react-router/cloudflare";
 // eslint-disable-next-line import/no-unresolved
 import * as build from "../build/server";
 
-export const onRequest = createPagesFunctionHandler({ build });
+const handleRequest = createPagesFunctionHandler({ build });
+
+export const onRequest: typeof handleRequest = async (context) => {
+  const startedAt = performance.now();
+  const response = await handleRequest(context);
+  const headers = new Headers(response.headers);
+  // Workers の時計は I/O の間に進むため、CPU 時間ではなく応答開始までの経過時間を記録する。
+  headers.append("Server-Timing", `pages;dur=${(performance.now() - startedAt).toFixed(1)}`);
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+};
