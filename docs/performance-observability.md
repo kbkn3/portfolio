@@ -37,6 +37,8 @@ npm exec --yes --package=@lhci/cli@0.16.1 -- lhci autorun --config=lighthouserc.
 
 本番で圧縮転送しても約 240 KB あった favicon は、既存の 16、24、32、48 px のフレームを残し、ファイルを 305,554 B から 17,542 B に縮小した。
 
+最初の Lighthouse CI では `/portfolio` の総転送量中央値が約 5.21 MB だった。最も大きいリクエストは約 4.06 MB の雀魂牌譜検討サポーターの GIF だったため、全99フレームとフレームごとの表示時間を維持し、800 × 500 px のアニメーション WebP（1,409,736 B）に変更した。
+
 - [Pages Functions のメトリクス](https://developers.cloudflare.com/pages/functions/metrics/)
 - [Pages Functions のデバッグとログ](https://developers.cloudflare.com/pages/functions/debugging-and-logging/)
 - [Pages から Workers への移行](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)
