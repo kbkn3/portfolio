@@ -17,26 +17,8 @@ export function loader() {
   return { ok: true }
 }
 
-const googleFontsUrl =
-  "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=optional"
-
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "preload",
-    as: "style",
-    href: googleFontsUrl,
-  },
-  {
-    rel: "stylesheet",
-    href: googleFontsUrl,
-  },
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {
