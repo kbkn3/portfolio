@@ -1,4 +1,5 @@
 import type { Route } from "@/app/routes/+types/_main._index"
+import { data } from "react-router"
 import { TimelineSection } from "~/components/home"
 import { getTimelineItems } from "~/lib/timeline-data"
 
@@ -40,9 +41,10 @@ export function meta() {
   ]
 }
 
-/**
- * タイムラインページのデータを取得するloader
- */
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders
+}
+
 export async function loader({ context }: Route.LoaderArgs) {
   const waitUntil = context?.cloudflare?.ctx?.waitUntil?.bind(
     context.cloudflare.ctx,
@@ -57,17 +59,20 @@ export async function loader({ context }: Route.LoaderArgs) {
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     )
 
-    return {
-      timelineItems: sortedItems,
-      totalCount: sortedItems.length,
-    }
+    // 先読みしたデータをクリック時にも再利用できる短いブラウザキャッシュ。
+    return data(
+      { timelineItems: sortedItems, error: undefined },
+      { headers: { "Cache-Control": "private, max-age=10" } },
+    )
   } catch (error) {
     console.error("Failed to load timeline data:", error)
-    return {
-      error: "タイムラインデータの取得に失敗しました",
-      timelineItems: [],
-      totalCount: 0,
-    }
+    return data(
+      {
+        error: "タイムラインデータの取得に失敗しました",
+        timelineItems: [],
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    )
   }
 }
 

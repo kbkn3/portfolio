@@ -5,23 +5,19 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
+  useMatches,
 } from "react-router"
 
 import type { Route } from "./+types/root"
 import "./app.css"
-
-/**
- * ルートローダー関数
- */
-export function loader() {
-  return { ok: true }
-}
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const needsScripts = useMatches().at(-1)?.id !== "routes/sono-habit_.privacy"
+
   return (
     <html lang="ja">
       <head>
@@ -55,8 +51,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <ScrollRestoration />
-        <Scripts />
+        {needsScripts && <ScrollRestoration />}
+        {needsScripts && <Scripts />}
       </body>
     </html>
   )

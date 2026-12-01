@@ -1,4 +1,3 @@
-import type { Route } from "@/app/routes/+types/_main.portfolio"
 import {
   ExperienceSection,
   ProjectsSection,
@@ -44,16 +43,7 @@ export function meta() {
   ]
 }
 
-/**
- * ポートフォリオページのデータを取得するloader
- */
-export function loader() {
-  return { projects }
-}
-
-export default function PortfolioPage({ loaderData }: Route.ComponentProps) {
-  const { projects } = loaderData
-
+export default function PortfolioPage() {
   return (
     <div className="w-full">
       <ExperienceSection />
