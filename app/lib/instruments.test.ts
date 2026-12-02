@@ -127,3 +127,23 @@ describe("instrumentSchema", () => {
     expect(instrumentSchema.safeParse(make({})).success).toBe(true)
   })
 })
+
+describe("詳細ページ loader", () => {
+  it("存在しない slug は 404 を throw する", async () => {
+    const { loader } = await import("~/routes/instruments.$slug")
+    let thrown: unknown
+    try {
+      loader({ params: { slug: "no-such" } } as never)
+    } catch (error) {
+      thrown = error
+    }
+    expect(thrown).toBeInstanceOf(Response)
+    expect((thrown as Response).status).toBe(404)
+  })
+
+  it("既存の slug なら楽器を返す", async () => {
+    const { loader } = await import("~/routes/instruments.$slug")
+    const result = loader({ params: { slug: "sample-bass" } } as never)
+    expect(result.instrument.slug).toBe("sample-bass")
+  })
+})
