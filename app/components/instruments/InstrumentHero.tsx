@@ -49,7 +49,12 @@ export default function InstrumentHero({
           "h-96 w-auto drop-shadow-[6px_10px_8px_rgba(0,0,0,0.6)] transition-opacity duration-500 motion-reduce:transition-none",
           modelLoaded && "opacity-0",
         )}
-        style={{ viewTransitionName: viewTransitionName(instrument.slug) }}
+        // 3D 表示後は写真が透明なので、戻るときに見えている 3D 側を遷移の対象にする
+        style={{
+          viewTransitionName: modelLoaded
+            ? undefined
+            : viewTransitionName(instrument.slug),
+        }}
       />
       {instrument.model && elementDefined && (
         <model-viewer
@@ -64,7 +69,12 @@ export default function InstrumentHero({
             // 読み込み完了までは透明かつ操作を受けないようにして、写真の上に見えない操作領域を作らない
             modelLoaded ? "opacity-100" : "pointer-events-none opacity-0",
           )}
-          style={{ backgroundColor: "transparent" }}
+          style={{
+            backgroundColor: "transparent",
+            viewTransitionName: modelLoaded
+              ? viewTransitionName(instrument.slug)
+              : undefined,
+          }}
         />
       )}
     </div>

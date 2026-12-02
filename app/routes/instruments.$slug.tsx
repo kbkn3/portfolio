@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 import InstrumentHero from "~/components/instruments/InstrumentHero"
 import ModificationLog from "~/components/instruments/ModificationLog"
 import SpecTable from "~/components/instruments/SpecTable"
@@ -39,6 +39,11 @@ export function meta({ data }: Route.MetaArgs) {
 
 export default function InstrumentPage({ loaderData }: Route.ComponentProps) {
   const { instrument } = loaderData
+  const location = useLocation()
+  const navigate = useNavigate()
+  // 壁から来たときは履歴を戻る。新しく push すると一覧のスクロール位置が先頭に戻り、
+  // 逆向きの遷移も画面外の元の位置へ飛んでしまう
+  const cameFromWall = location.state?.fromWall === true
 
   return (
     <div className="min-h-screen bg-gray-900 px-4 py-12 font-sans text-gray-300 md:px-10">
@@ -46,6 +51,11 @@ export default function InstrumentPage({ loaderData }: Route.ComponentProps) {
         <Link
           to="/instruments"
           viewTransition
+          onClick={(event) => {
+            if (!cameFromWall) return
+            event.preventDefault()
+            navigate(-1)
+          }}
           className="text-sm text-gray-400 hover:text-gray-200"
         >
           ← Instruments
