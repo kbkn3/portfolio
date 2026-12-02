@@ -1,12 +1,9 @@
 import { Link } from "react-router"
+import InstrumentHero from "~/components/instruments/InstrumentHero"
 import ModificationLog from "~/components/instruments/ModificationLog"
 import SpecTable from "~/components/instruments/SpecTable"
 import { instruments } from "~/content/instruments"
-import {
-  findInstrument,
-  viewTransitionName,
-  wallLabel,
-} from "~/lib/instruments"
+import { findInstrument, wallLabel } from "~/lib/instruments"
 import type { Route } from "./+types/instruments.$slug"
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -59,16 +56,7 @@ export default function InstrumentPage({ loaderData }: Route.ComponentProps) {
         <p className="mt-1 text-sm text-gray-400">{wallLabel(instrument)}</p>
       </header>
       <main className="mx-auto max-w-5xl space-y-12">
-        <div className="instrument-wall flex h-[28rem] items-center justify-center rounded-lg">
-          <img
-            src={instrument.images.cutout}
-            alt={instrument.name}
-            width={120}
-            height={400}
-            className="h-96 w-auto drop-shadow-[6px_10px_8px_rgba(0,0,0,0.6)]"
-            style={{ viewTransitionName: viewTransitionName(instrument.slug) }}
-          />
-        </div>
+        <InstrumentHero key={instrument.slug} instrument={instrument} />
         {instrument.images.gallery.length > 0 && (
           <section aria-label="写真">
             <div className="flex snap-x gap-4 overflow-x-auto">
