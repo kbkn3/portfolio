@@ -1,8 +1,16 @@
+import { instruments } from "~/content/instruments"
+
 const SITE_URL = "https://kbkn3.com"
 
 const pages = [
   { url: "/", changefreq: "weekly", priority: "1.0" },
   { url: "/portfolio", changefreq: "monthly", priority: "0.8" },
+  { url: "/instruments", changefreq: "monthly", priority: "0.6" },
+  ...instruments.map((instrument) => ({
+    url: `/instruments/${instrument.slug}`,
+    changefreq: "monthly",
+    priority: "0.5",
+  })),
 ]
 
 export function loader() {

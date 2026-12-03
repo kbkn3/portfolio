@@ -61,3 +61,13 @@
 		@apply bg-background text-foreground;
 	}
 }
+
+/* 一覧と詳細で同じ壁を背景にして、遷移中も同じ場所にいるように見せる */
+.instrument-wall {
+	background-color: #2b2119;
+	background-image: repeating-linear-gradient(
+		90deg,
+		#33281e 0 46px,
+		#2b2119 46px 48px
+	);
+}
