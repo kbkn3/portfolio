@@ -41,6 +41,15 @@ describe("sortByAcquired", () => {
     expect(sortByAcquired(list).map((i) => i.slug)).toEqual(["x", "y"])
     expect(list.map((i) => i.slug)).toEqual(before)
   })
+
+  it("入手日の無いものはデータ順のまま末尾に置く", () => {
+    const list = [
+      make({ slug: "u1", acquiredOn: undefined }),
+      make({ slug: "d", acquiredOn: "2020" }),
+      make({ slug: "u2", acquiredOn: undefined }),
+    ]
+    expect(sortByAcquired(list).map((i) => i.slug)).toEqual(["d", "u1", "u2"])
+  })
 })
 
 describe("wallLabel", () => {
@@ -59,9 +68,31 @@ describe("wallLabel", () => {
       ),
     ).toBe("2015-2021 手放した")
   })
+
+  it("日付が無ければ分かる部分だけ出す", () => {
+    expect(wallLabel(make({ acquiredOn: undefined }))).toBe("")
+    expect(wallLabel(make({ status: "released", acquiredOn: undefined }))).toBe(
+      "手放した",
+    )
+    expect(
+      wallLabel(
+        make({
+          status: "released",
+          acquiredOn: undefined,
+          releasedOn: "2017-08-01",
+        }),
+      ),
+    ).toBe("-2017 手放した")
+  })
 })
 
 describe("specRows", () => {
+  it("位置の無い PU はラベルに括弧を付けない", () => {
+    expect(
+      specRows({ electronics: { pickups: [{ position: "", name: "HH" }] } }),
+    ).toEqual([{ group: "電装", rows: [{ label: "PU", value: "HH" }] }])
+  })
+
   it("空のグループと値を除く", () => {
     expect(specRows({ body: { wood: "Alder" }, neck: {} })).toEqual([
       { group: "ボディ", rows: [{ label: "材", value: "Alder" }] },
@@ -105,10 +136,12 @@ describe("viewTransitionName", () => {
 })
 
 describe("instrumentSchema", () => {
-  it("手放したのに releasedOn が無いと失敗", () => {
+  it("入手日・手放した日が不明でも成功", () => {
     expect(
-      instrumentSchema.safeParse(make({ status: "released" })).success,
-    ).toBe(false)
+      instrumentSchema.safeParse(
+        make({ status: "released", acquiredOn: undefined }),
+      ).success,
+    ).toBe(true)
   })
 
   it("日付の区切りがスラッシュだと失敗", () => {
@@ -143,7 +176,7 @@ describe("詳細ページ loader", () => {
 
   it("既存の slug なら楽器を返す", async () => {
     const { loader } = await import("~/routes/instruments.$slug")
-    const result = loader({ params: { slug: "sample-bass" } } as never)
-    expect(result.instrument.slug).toBe("sample-bass")
+    const result = loader({ params: { slug: "hex-b365" } } as never)
+    expect(result.instrument.slug).toBe("hex-b365")
   })
 })

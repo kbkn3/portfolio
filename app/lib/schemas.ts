@@ -211,26 +211,22 @@ export const modificationSchema = z.object({
 
 export type Modification = z.infer<typeof modificationSchema>
 
-export const instrumentSchema = z
-  .object({
-    // view-transition-name と URL に使うため小文字英数とハイフンに限定する
-    slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-    name: z.string(),
-    kind: z.enum(["guitar", "bass"]),
-    status: z.enum(["owned", "released"]),
-    acquiredOn: partialDateSchema,
-    releasedOn: z.optional(partialDateSchema),
-    images: z.object({
-      cutout: z.string(),
-      gallery: z.array(imageSchema),
-    }),
-    model: z.optional(z.string()),
-    spec: instrumentSpecSchema,
-    modifications: z.array(modificationSchema),
-  })
-  .refine((i) => i.status === "owned" || i.releasedOn !== undefined, {
-    message: "手放した楽器には releasedOn が必要",
-    path: ["releasedOn"],
-  })
+export const instrumentSchema = z.object({
+  // view-transition-name と URL に使うため小文字英数とハイフンに限定する
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  name: z.string(),
+  kind: z.enum(["guitar", "bass"]),
+  status: z.enum(["owned", "released"]),
+  // 過去の楽器は入手日・売却日を思い出せないものが多く、推測の日付を載せないため任意にする
+  acquiredOn: z.optional(partialDateSchema),
+  releasedOn: z.optional(partialDateSchema),
+  images: z.object({
+    cutout: z.string(),
+    gallery: z.array(imageSchema),
+  }),
+  model: z.optional(z.string()),
+  spec: instrumentSpecSchema,
+  modifications: z.array(modificationSchema),
+})
 
 export type Instrument = z.infer<typeof instrumentSchema>

@@ -5,10 +5,12 @@ export type SpecGroup = {
   rows: { label: string; value: string }[]
 }
 
-// 日付は ISO 8601 の前方一致形式なので、文字列比較がそのまま時系列比較になる
+// 日付は ISO 8601 の前方一致形式なので、文字列比較がそのまま時系列比較になる。
+// 入手日の無いものは "~" (どの数字より大きい) として末尾に寄せ、sort の安定性でデータ順を保つ
 export function sortByAcquired(list: Instrument[]): Instrument[] {
+  const key = (i: Instrument) => i.acquiredOn ?? "~"
   return [...list].sort((a, b) =>
-    a.acquiredOn < b.acquiredOn ? -1 : a.acquiredOn > b.acquiredOn ? 1 : 0,
+    key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0,
   )
 }
 
@@ -22,11 +24,12 @@ export function findInstrument(
 const year = (date: string) => date.slice(0, 4)
 
 export function wallLabel(instrument: Instrument): string {
-  const from = year(instrument.acquiredOn)
-  if (instrument.status === "owned" || !instrument.releasedOn) {
-    return `${from}-`
-  }
-  return `${from}-${year(instrument.releasedOn)} 手放した`
+  const { acquiredOn, releasedOn } = instrument
+  const from = acquiredOn ? year(acquiredOn) : ""
+  if (instrument.status === "owned") return from && `${from}-`
+  const period =
+    from || releasedOn ? `${from}-${releasedOn ? year(releasedOn) : ""}` : ""
+  return period ? `${period} 手放した` : "手放した"
 }
 
 // view-transition-name は custom-ident なので数字始まりの slug でも有効になるよう接頭辞を付ける
@@ -74,7 +77,7 @@ export function specRows(spec: InstrumentSpec): SpecGroup[] {
       "電装",
       [
         ...(spec.electronics?.pickups ?? []).map((p): Rows[number] => [
-          `PU (${p.position})`,
+          p.position ? `PU (${p.position})` : "PU",
           p.name,
         ]),
         ["コントロール", spec.electronics?.controls],

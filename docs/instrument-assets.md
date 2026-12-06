@@ -23,7 +23,10 @@
    - `--compress false` にしているのは、Draco / meshopt を使うとデコーダの配信と CSP の追加が必要になるため。それでも収まらないときに初めて検討する。
 3. Tripo の圧縮前の出力はリポジトリに入れず、手元に保管する。
 
-## サンプル素材
+## 現在の切り抜き画像
 
-- `public/instruments/sample-bass/model.glb`: Khronos glTF-Sample-Assets の [Lantern](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern)（CC0-1.0）を上記コマンドで圧縮したもの。
-- `public/instruments/sample-*/cutout.svg`: 仮の切り抜き画像。実データに差し替えたら削除する。
+- 実写から Nano Banana Pro で正面化し、Bria で背景を透過した生成画像。木目・傷・ロゴ・反射は実物と完全には一致しない。
+- `gfc-gnrf7-300` は生成版の杢が実物と違ったため、実写の背景除去と平面回転だけの版。
+- `guild-surfliner-reference` はメーカーの参考画像で、所有個体の写真ではない。
+- `hex-b365` の参照写真は販売店の共通サンプルで、所有していた個体そのものかは未確認。
+- Epiphone ES-336 は本体が写った写真が無く、画像も楽器データも未掲載。
