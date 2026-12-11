@@ -1,11 +1,14 @@
+import { existsSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import {
   experienceItemSchema,
+  instrumentSchema,
   projectSchema,
   techCategorySchema,
   timelineItemSchema,
 } from "~/lib/schemas"
 import { experiences } from "./experiences"
+import { instruments } from "./instruments"
 import { projects } from "./projects"
 import { technologies } from "./tech-stack"
 import {
@@ -65,6 +68,27 @@ describe("コンテンツデータのバリデーション", () => {
       for (const project of projects) {
         const result = projectSchema.safeParse(project)
         expect(result.success, `Failed for: ${project.title}`).toBe(true)
+      }
+    })
+  })
+
+  describe("楽器データ", () => {
+    it("全てのinstrumentsがスキーマに適合する", () => {
+      for (const instrument of instruments) {
+        const result = instrumentSchema.safeParse(instrument)
+        expect(result.success, `Failed for: ${instrument.name}`).toBe(true)
+      }
+    })
+
+    it("全ての楽器にユニークなslugがある", () => {
+      const slugs = instruments.map((instrument) => instrument.slug)
+      expect(new Set(slugs).size).toBe(slugs.length)
+    })
+
+    it("全ての楽器の切り抜き画像が public に存在する", () => {
+      for (const instrument of instruments) {
+        const file = `public${instrument.images.cutout}`
+        expect(existsSync(file), `Missing: ${file}`).toBe(true)
       }
     })
   })

@@ -139,3 +139,103 @@ export const ogDataSchema = z.object({
 })
 
 export type OgData = z.infer<typeof ogDataSchema>
+
+// ===== Instrument =====
+
+// 昔の楽器は年や年月までしか分からないことが多いので精度を混在させる。
+// 文字列比較で入手順に並ぶよう、ゼロ埋めの ISO 8601 形式に限定する。
+const partialDateSchema = z
+  .string()
+  .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "YYYY, YYYY-MM, YYYY-MM-DD のいずれか")
+
+const imageSchema = z.object({ src: z.string(), alt: z.string() })
+
+const specValue = z.optional(z.string())
+
+// 購入価格・入手先・シリアルは公開しない方針のため、項目自体を持たせない。
+// データは GitHub と client bundle の両方に載るので、非表示では足りない。
+export const instrumentSpecSchema = z.object({
+  basic: z.optional(
+    z.object({
+      maker: specValue,
+      model: specValue,
+      year: specValue,
+      country: specValue,
+      strings: specValue,
+    }),
+  ),
+  body: z.optional(
+    z.object({ wood: specValue, finish: specValue, color: specValue }),
+  ),
+  neck: z.optional(
+    z.object({
+      wood: specValue,
+      joint: specValue,
+      shape: specValue,
+      scale: specValue,
+      fingerboard: specValue,
+      radius: specValue,
+      frets: specValue,
+      nut: specValue,
+    }),
+  ),
+  electronics: z.optional(
+    z.object({
+      pickups: z.optional(
+        z.array(z.object({ position: z.string(), name: z.string() })),
+      ),
+      controls: specValue,
+      preamp: specValue,
+    }),
+  ),
+  hardware: z.optional(
+    z.object({ bridge: specValue, tuners: specValue, pickguard: specValue }),
+  ),
+  strings: z.optional(z.object({ set: specValue })),
+  weight: specValue,
+  other: z.optional(
+    z.array(z.object({ label: z.string(), value: z.string() })),
+  ),
+})
+
+export type InstrumentSpec = z.infer<typeof instrumentSpecSchema>
+
+export const modificationSchema = z.object({
+  date: partialDateSchema,
+  part: z.string(),
+  before: z.string(),
+  after: z.string(),
+  note: z.optional(z.string()),
+  images: z.optional(z.array(imageSchema)),
+})
+
+export type Modification = z.infer<typeof modificationSchema>
+
+export const instrumentSchema = z.object({
+  // view-transition-name と URL に使うため小文字英数とハイフンに限定する
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  name: z.string(),
+  kind: z.enum(["guitar", "bass"]),
+  status: z.enum(["owned", "released"]),
+  // 過去の楽器は入手日・売却日を思い出せないものが多く、推測の日付を載せないため任意にする
+  acquiredOn: z.optional(partialDateSchema),
+  releasedOn: z.optional(partialDateSchema),
+  images: z.object({
+    cutout: z.string(),
+    // 壁のハンガーでネックを挟む位置。画像ごとにヘッドの長さが違うため、
+    // 切り抜きの幅・高さに対する比率でナットの中心とネック幅を持つ
+    hanger: z.optional(
+      z.object({
+        x: z.number().min(0).max(1),
+        y: z.number().min(0).max(1),
+        width: z.number().min(0).max(1),
+      }),
+    ),
+    gallery: z.array(imageSchema),
+  }),
+  model: z.optional(z.string()),
+  spec: instrumentSpecSchema,
+  modifications: z.array(modificationSchema),
+})
+
+export type Instrument = z.infer<typeof instrumentSchema>

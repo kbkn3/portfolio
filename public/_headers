@@ -1,0 +1,3 @@
+# ページは meta robots で除外しているが、画像は HTML を持たないのでヘッダーで画像検索から外す
+/instruments/*
+  X-Robots-Tag: noindex
