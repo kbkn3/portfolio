@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 import {
   experienceItemSchema,
@@ -82,6 +83,13 @@ describe("コンテンツデータのバリデーション", () => {
     it("全ての楽器にユニークなslugがある", () => {
       const slugs = instruments.map((instrument) => instrument.slug)
       expect(new Set(slugs).size).toBe(slugs.length)
+    })
+
+    it("全ての楽器の切り抜き画像が public に存在する", () => {
+      for (const instrument of instruments) {
+        const file = `public${instrument.images.cutout}`
+        expect(existsSync(file), `Missing: ${file}`).toBe(true)
+      }
     })
   })
 

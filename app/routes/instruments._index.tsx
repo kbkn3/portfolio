@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
 import InstrumentWall from "~/components/instruments/InstrumentWall"
 import { instruments } from "~/content/instruments"
 
@@ -24,7 +24,18 @@ export function meta() {
   ]
 }
 
+// 絞り込みを URL に持たせ、共有したリンクや戻る操作でも同じ表示になるようにする
+const filters = [
+  { label: "すべて", to: "/instruments", ownedOnly: false },
+  { label: "所有中", to: "/instruments?status=owned", ownedOnly: true },
+]
+
 export default function InstrumentsPage() {
+  const [searchParams] = useSearchParams()
+  const ownedOnly = searchParams.get("status") === "owned"
+  const owned = instruments.filter((i) => i.status === "owned")
+  const shown = ownedOnly ? owned : instruments
+
   return (
     <div className="min-h-screen bg-gray-900 px-4 py-12 font-sans text-gray-300 md:px-10">
       <header className="mx-auto mb-8 max-w-6xl">
@@ -37,7 +48,22 @@ export default function InstrumentsPage() {
         </p>
       </header>
       <main className="mx-auto max-w-6xl">
-        <InstrumentWall instruments={instruments} />
+        <nav aria-label="絞り込み" className="mb-4 flex gap-2 text-sm">
+          {filters.map((filter) => (
+            <Link
+              key={filter.label}
+              to={filter.to}
+              replace
+              preventScrollReset
+              aria-current={filter.ownedOnly === ownedOnly ? "page" : undefined}
+              className="rounded-full border border-gray-600 px-3 py-1 text-gray-300 hover:border-gray-400 aria-[current=page]:border-amber-300 aria-[current=page]:bg-amber-300 aria-[current=page]:text-gray-900"
+            >
+              {filter.label} (
+              {filter.ownedOnly ? owned.length : instruments.length})
+            </Link>
+          ))}
+        </nav>
+        <InstrumentWall instruments={shown} />
       </main>
     </div>
   )

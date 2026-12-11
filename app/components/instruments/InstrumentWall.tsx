@@ -1,5 +1,4 @@
-import { useLayoutEffect, useRef } from "react"
-import { Link, useLocation } from "react-router"
+import { Link } from "react-router"
 import {
   sortByAcquired,
   viewTransitionName,
@@ -14,51 +13,24 @@ export default function InstrumentWall({
   instruments: Instrument[]
 }) {
   const sorted = sortByAcquired(instruments)
-  const listRef = useRef<HTMLUListElement>(null)
-  // ScrollRestoration は window しか復元しないため、スマホの横スクロール位置を
-  // 履歴エントリごとに覚えておき、戻ったときに写真が画面外へ飛ばないようにする
-  const storageKey = `instrument-wall-scroll:${useLocation().key}`
-
-  useLayoutEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(storageKey)
-      if (saved && listRef.current) listRef.current.scrollLeft = Number(saved)
-    } catch {
-      // 保存領域が使えなければ先頭から表示するだけでよい
-    }
-  }, [storageKey])
-
-  const rememberScroll = () => {
-    try {
-      sessionStorage.setItem(
-        storageKey,
-        String(listRef.current?.scrollLeft ?? 0),
-      )
-    } catch {
-      // 同上
-    }
-  }
-  // PC では1段8本までに収め、超えたら2段に分ける。スマホでは1段の横スクロールにして「壁」の見え方を残す
-  const columns =
-    sorted.length <= 8 ? sorted.length : Math.ceil(sorted.length / 2)
+  // PC では1段8本までにして段を増やす。スマホは横スクロールだと1画面に1本半しか見えないため3列で折り返す
+  const columns = Math.min(sorted.length, 8)
 
   return (
     <ul
-      ref={listRef}
-      className="instrument-wall flex snap-x gap-6 overflow-x-auto rounded-lg px-6 py-8 md:grid md:grid-cols-[repeat(var(--columns),minmax(0,1fr))] md:gap-y-12 md:overflow-visible"
+      className="instrument-wall grid grid-cols-3 gap-x-3 gap-y-8 rounded-lg px-3 py-6 md:grid-cols-[repeat(var(--columns),minmax(0,1fr))] md:gap-x-6 md:gap-y-12 md:px-6 md:py-8"
       style={{ "--columns": columns } as React.CSSProperties}
     >
       {sorted.map((instrument) => (
         <li
           key={instrument.slug}
-          className="flex shrink-0 snap-center flex-col items-center"
+          className="flex min-w-0 flex-col items-center"
         >
           <Link
             to={`/instruments/${instrument.slug}`}
             viewTransition
             prefetch="intent"
             state={{ fromWall: true }}
-            onClick={rememberScroll}
             className="group flex flex-col items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
           >
             <span
@@ -73,7 +45,7 @@ export default function InstrumentWall({
               loading="lazy"
               // 祖先の opacity は遷移中の画像に含まれないので、薄くするのは img 自身に付ける
               className={cn(
-                "h-64 w-auto origin-top drop-shadow-[6px_10px_8px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:rotate-2 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
+                "h-40 w-auto origin-top md:h-64 drop-shadow-[6px_10px_8px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:rotate-2 motion-reduce:transition-none motion-reduce:group-hover:rotate-0",
                 instrument.status === "released" && "opacity-50",
               )}
               style={{
@@ -82,7 +54,7 @@ export default function InstrumentWall({
             />
             <span
               className={cn(
-                "mt-3 -rotate-2 bg-amber-100 px-2 py-0.5 text-center text-xs text-gray-800 shadow",
+                "mt-3 max-w-full -rotate-2 break-words bg-amber-100 px-1.5 py-0.5 text-center text-[11px] leading-snug text-gray-800 shadow md:px-2 md:text-xs",
                 instrument.status === "released" && "opacity-50",
               )}
             >

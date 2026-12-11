@@ -1,4 +1,4 @@
-import type { Instrument } from "~/lib/schemas";
+import type { Instrument } from "~/lib/schemas"
 
 // guitar/inventory.json（Git 管理外）から変換した。inventory の notes・standardSpec・
 // unconfirmed は調査メモや型番の標準仕様で個体の事実ではないため載せない
@@ -8,6 +8,7 @@ export const instruments: Instrument[] = [
     name: "Grover Jackson FU.IG-37",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2014",
     releasedOn: "2017-08-01",
     images: {
       cutout: "/instruments/grover-jackson-fu-ig-37/cutout.webp",
@@ -47,6 +48,7 @@ export const instruments: Instrument[] = [
     name: "Greco EG-500C Super Power Custom",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2011",
     images: {
       cutout: "/instruments/greco-eg-500c/cutout.webp",
       gallery: [],
@@ -89,6 +91,7 @@ export const instruments: Instrument[] = [
     name: "Greco EGC68-50",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2015",
     images: {
       cutout: "/instruments/black-les-paul-custom/cutout.webp",
       gallery: [],
@@ -155,6 +158,8 @@ export const instruments: Instrument[] = [
     name: "Fender Japan Telecaster Custom TC72TS",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2014",
+    releasedOn: "2020",
     images: {
       cutout: "/instruments/black-telecaster-deluxe/cutout.webp",
       gallery: [],
@@ -187,6 +192,7 @@ export const instruments: Instrument[] = [
     name: "Fender Jazzmaster",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2014",
     images: {
       cutout: "/instruments/sunburst-offset/cutout.webp",
       gallery: [],
@@ -233,6 +239,7 @@ export const instruments: Instrument[] = [
     name: "Freedom Custom Guitar Research RYK-01（オーダー品）",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2017",
     images: {
       cutout: "/instruments/freedom-dinky-st/cutout.webp",
       gallery: [],
@@ -272,6 +279,7 @@ export const instruments: Instrument[] = [
     name: "momose Nuages",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2024",
     images: {
       cutout: "/instruments/black-telecaster-thinline/cutout.webp",
       gallery: [],
@@ -306,6 +314,7 @@ export const instruments: Instrument[] = [
     name: "Greco EJR-82",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2025",
     images: {
       cutout: "/instruments/black-les-paul-junior/cutout.webp",
       gallery: [],
@@ -326,6 +335,7 @@ export const instruments: Instrument[] = [
     name: "Freedom Custom Guitar Research C.S. EZa 24F",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2026-04-14",
     images: {
       cutout: "/instruments/blue-hsh-strat/cutout.webp",
       gallery: [],
@@ -364,6 +374,8 @@ export const instruments: Instrument[] = [
     name: "Greco Jazz Bass",
     kind: "bass",
     status: "released",
+    acquiredOn: "2026-05-06",
+    releasedOn: "2026-07-30",
     images: {
       cutout: "/instruments/greco-jazz-bass/cutout.webp",
       gallery: [],
@@ -398,6 +410,7 @@ export const instruments: Instrument[] = [
     name: "Legend カスタムJazz Bass",
     kind: "bass",
     status: "owned",
+    acquiredOn: "2026",
     images: {
       cutout: "/instruments/legend-custom-jazz-bass/cutout.webp",
       gallery: [],
@@ -444,6 +457,8 @@ export const instruments: Instrument[] = [
     name: "HEX Guitars B365 Transparent Brown Burst",
     kind: "bass",
     status: "released",
+    acquiredOn: "2026",
+    releasedOn: "2026",
     images: {
       cutout: "/instruments/hex-b365/cutout.webp",
       gallery: [],
@@ -465,6 +480,7 @@ export const instruments: Instrument[] = [
     name: "Greco SG",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2026",
     images: {
       cutout: "/instruments/greco-sg/cutout.webp",
       gallery: [],
@@ -502,6 +518,7 @@ export const instruments: Instrument[] = [
     name: "Sadowsky Metroline RV5-24 TPP",
     kind: "bass",
     status: "owned",
+    acquiredOn: "2026",
     images: {
       cutout: "/instruments/sadowsky-rv5-24-tpp/cutout.webp",
       gallery: [],
@@ -550,6 +567,8 @@ export const instruments: Instrument[] = [
     name: "Jackson JS22-7 DKA HT Satin Black（型番候補）",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2025",
+    releasedOn: "2026",
     images: {
       cutout: "/instruments/jackson-seven-string/cutout.webp",
       gallery: [],
@@ -589,6 +608,8 @@ export const instruments: Instrument[] = [
     name: "gfc GNRF7-300 Satin CB",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2025-05-11",
+    releasedOn: "2026-01-03",
     images: {
       cutout: "/instruments/gfc-gnrf7-300/cutout.webp",
       gallery: [],
@@ -610,6 +631,8 @@ export const instruments: Instrument[] = [
     name: "Cooder by TAKAMINE CG-241 カスタム",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2025-02-22",
+    releasedOn: "2026-01-03",
     images: {
       cutout: "/instruments/cooder-cg-241/cutout.webp",
       gallery: [],
@@ -645,6 +668,8 @@ export const instruments: Instrument[] = [
     name: "YAMAHA PACIFICA611VFM TBL（後藤ひとり風カスタム）",
     kind: "guitar",
     status: "released",
+    acquiredOn: "2025-12-27",
+    releasedOn: "2026-04-14",
     images: {
       cutout: "/instruments/yamaha-pacifica611/cutout.webp",
       gallery: [],
@@ -673,6 +698,7 @@ export const instruments: Instrument[] = [
     name: "Diamond STANDARD BASS",
     kind: "bass",
     status: "owned",
+    acquiredOn: "2026-11-29",
     images: {
       cutout: "/instruments/diamond-standard-bass/cutout.webp",
       gallery: [],
@@ -702,6 +728,8 @@ export const instruments: Instrument[] = [
     name: "Sadowsky MetroExpress MX21 HP5 TBT/R",
     kind: "bass",
     status: "released",
+    acquiredOn: "2026",
+    releasedOn: "2026",
     images: {
       cutout: "/instruments/sadowsky-sunburst/cutout.webp",
       gallery: [],
@@ -758,6 +786,7 @@ export const instruments: Instrument[] = [
     name: "GUILD SURFLINER DELUXE Black Metallic",
     kind: "guitar",
     status: "owned",
+    acquiredOn: "2025",
     images: {
       cutout: "/instruments/guild-surfliner-reference/cutout.webp",
       gallery: [],
@@ -773,4 +802,24 @@ export const instruments: Instrument[] = [
     },
     modifications: [],
   },
-];
+  {
+    slug: "epiphone-es-336",
+    name: "Epiphone ES-336",
+    kind: "guitar",
+    status: "owned",
+    acquiredOn: "2020",
+    images: { cutout: "/instruments/no-image.svg", gallery: [] },
+    spec: { basic: { maker: "Epiphone", model: "ES-336" } },
+    modifications: [],
+  },
+  {
+    slug: "mavis-strat-type",
+    name: "Mavis ストラトタイプ",
+    kind: "guitar",
+    status: "released",
+    acquiredOn: "2011",
+    images: { cutout: "/instruments/no-image.svg", gallery: [] },
+    spec: { basic: { maker: "Mavis", model: "ストラトタイプ" } },
+    modifications: [],
+  },
+]
