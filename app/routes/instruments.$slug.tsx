@@ -23,6 +23,7 @@ export function meta({ data }: Route.MetaArgs) {
   return [
     { title },
     { name: "description", content: description },
+    { name: "robots", content: "noindex" },
     { rel: "canonical", href: url },
     { property: "og:title", content: title },
     { property: "og:description", content: description },

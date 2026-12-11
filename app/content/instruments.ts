@@ -12,6 +12,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2017-08-01",
     images: {
       cutout: "/instruments/grover-jackson-fu-ig-37/cutout.webp",
+      hanger: { x: 0.475, y: 0.133, width: 0.181 },
       gallery: [],
     },
     spec: {
@@ -51,6 +52,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2011",
     images: {
       cutout: "/instruments/greco-eg-500c/cutout.webp",
+      hanger: { x: 0.501, y: 0.13, width: 0.161 },
       gallery: [],
     },
     spec: {
@@ -94,6 +96,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2015",
     images: {
       cutout: "/instruments/black-les-paul-custom/cutout.webp",
+      hanger: { x: 0.497, y: 0.124, width: 0.154 },
       gallery: [],
     },
     spec: {
@@ -131,6 +134,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2015",
     images: {
       cutout: "/instruments/blue-jazz-bass/cutout.webp",
+      hanger: { x: 0.481, y: 0.169, width: 0.136 },
       gallery: [],
     },
     spec: {
@@ -162,6 +166,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2020",
     images: {
       cutout: "/instruments/black-telecaster-deluxe/cutout.webp",
+      hanger: { x: 0.472, y: 0.147, width: 0.187 },
       gallery: [],
     },
     spec: {
@@ -195,6 +200,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2014",
     images: {
       cutout: "/instruments/sunburst-offset/cutout.webp",
+      hanger: { x: 0.484, y: 0.147, width: 0.155 },
       gallery: [],
     },
     spec: {
@@ -242,6 +248,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2017",
     images: {
       cutout: "/instruments/freedom-dinky-st/cutout.webp",
+      hanger: { x: 0.481, y: 0.139, width: 0.164 },
       gallery: [],
     },
     spec: {
@@ -282,6 +289,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2024",
     images: {
       cutout: "/instruments/black-telecaster-thinline/cutout.webp",
+      hanger: { x: 0.488, y: 0.139, width: 0.173 },
       gallery: [],
     },
     spec: {
@@ -317,6 +325,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2025",
     images: {
       cutout: "/instruments/black-les-paul-junior/cutout.webp",
+      hanger: { x: 0.496, y: 0.136, width: 0.166 },
       gallery: [],
     },
     spec: {
@@ -338,6 +347,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2026-04-14",
     images: {
       cutout: "/instruments/blue-hsh-strat/cutout.webp",
+      hanger: { x: 0.482, y: 0.158, width: 0.174 },
       gallery: [],
     },
     spec: {
@@ -378,6 +388,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026-07-30",
     images: {
       cutout: "/instruments/greco-jazz-bass/cutout.webp",
+      hanger: { x: 0.484, y: 0.173, width: 0.136 },
       gallery: [],
     },
     spec: {
@@ -413,6 +424,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2026",
     images: {
       cutout: "/instruments/legend-custom-jazz-bass/cutout.webp",
+      hanger: { x: 0.467, y: 0.148, width: 0.121 },
       gallery: [],
     },
     spec: {
@@ -461,6 +473,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026",
     images: {
       cutout: "/instruments/hex-b365/cutout.webp",
+      hanger: { x: 0.46, y: 0.162, width: 0.153 },
       gallery: [],
     },
     spec: {
@@ -483,6 +496,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2026",
     images: {
       cutout: "/instruments/greco-sg/cutout.webp",
+      hanger: { x: 0.497, y: 0.138, width: 0.166 },
       gallery: [],
     },
     spec: {
@@ -521,6 +535,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2026",
     images: {
       cutout: "/instruments/sadowsky-rv5-24-tpp/cutout.webp",
+      hanger: { x: 0.453, y: 0.155, width: 0.178 },
       gallery: [],
     },
     spec: {
@@ -571,6 +586,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026",
     images: {
       cutout: "/instruments/jackson-seven-string/cutout.webp",
+      hanger: { x: 0.501, y: 0.176, width: 0.197 },
       gallery: [],
     },
     spec: {
@@ -612,6 +628,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026-01-03",
     images: {
       cutout: "/instruments/gfc-gnrf7-300/cutout.webp",
+      hanger: { x: 0.492, y: 0.132, width: 0.177 },
       gallery: [],
     },
     spec: {
@@ -635,6 +652,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026-01-03",
     images: {
       cutout: "/instruments/cooder-cg-241/cutout.webp",
+      hanger: { x: 0.499, y: 0.158, width: 0.198 },
       gallery: [],
     },
     spec: {
@@ -672,6 +690,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026-04-14",
     images: {
       cutout: "/instruments/yamaha-pacifica611/cutout.webp",
+      hanger: { x: 0.498, y: 0.168, width: 0.151 },
       gallery: [],
     },
     spec: {
@@ -701,6 +720,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2026-11-29",
     images: {
       cutout: "/instruments/diamond-standard-bass/cutout.webp",
+      hanger: { x: 0.492, y: 0.167, width: 0.147 },
       gallery: [],
     },
     spec: {
@@ -732,6 +752,7 @@ export const instruments: Instrument[] = [
     releasedOn: "2026",
     images: {
       cutout: "/instruments/sadowsky-sunburst/cutout.webp",
+      hanger: { x: 0.466, y: 0.16, width: 0.191 },
       gallery: [],
     },
     spec: {
@@ -789,6 +810,7 @@ export const instruments: Instrument[] = [
     acquiredOn: "2025",
     images: {
       cutout: "/instruments/guild-surfliner-reference/cutout.webp",
+      hanger: { x: 0.487, y: 0.15, width: 0.139 },
       gallery: [],
     },
     spec: {
@@ -808,7 +830,11 @@ export const instruments: Instrument[] = [
     kind: "guitar",
     status: "owned",
     acquiredOn: "2020",
-    images: { cutout: "/instruments/no-image.svg", gallery: [] },
+    images: {
+      cutout: "/instruments/no-image.svg",
+      hanger: { x: 0.5, y: 0.16, width: 0.1 },
+      gallery: [],
+    },
     spec: { basic: { maker: "Epiphone", model: "ES-336" } },
     modifications: [],
   },
@@ -818,7 +844,11 @@ export const instruments: Instrument[] = [
     kind: "guitar",
     status: "released",
     acquiredOn: "2011",
-    images: { cutout: "/instruments/no-image.svg", gallery: [] },
+    images: {
+      cutout: "/instruments/no-image.svg",
+      hanger: { x: 0.5, y: 0.16, width: 0.1 },
+      gallery: [],
+    },
     spec: { basic: { maker: "Mavis", model: "ストラトタイプ" } },
     modifications: [],
   },

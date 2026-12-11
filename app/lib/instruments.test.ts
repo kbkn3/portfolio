@@ -156,6 +156,15 @@ describe("instrumentSchema", () => {
     ).toBe(false)
   })
 
+  it("ハンガー位置が画像の外を指すと失敗", () => {
+    const images = {
+      cutout: "/instruments/sample/cutout.webp",
+      hanger: { x: 0.5, y: 1.2, width: 0.1 },
+      gallery: [],
+    }
+    expect(instrumentSchema.safeParse(make({ images })).success).toBe(false)
+  })
+
   it("最小構成は成功", () => {
     expect(instrumentSchema.safeParse(make({})).success).toBe(true)
   })

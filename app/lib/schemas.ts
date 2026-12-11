@@ -222,6 +222,15 @@ export const instrumentSchema = z.object({
   releasedOn: z.optional(partialDateSchema),
   images: z.object({
     cutout: z.string(),
+    // 壁のハンガーでネックを挟む位置。画像ごとにヘッドの長さが違うため、
+    // 切り抜きの幅・高さに対する比率でナットの中心とネック幅を持つ
+    hanger: z.optional(
+      z.object({
+        x: z.number().min(0).max(1),
+        y: z.number().min(0).max(1),
+        width: z.number().min(0).max(1),
+      }),
+    ),
     gallery: z.array(imageSchema),
   }),
   model: z.optional(z.string()),

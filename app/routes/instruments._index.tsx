@@ -10,6 +10,8 @@ export function meta() {
   return [
     { title },
     { name: "description", content: description },
+    // 個人の機材記録なので検索結果には出さない。リンクを知っている人だけが見る想定
+    { name: "robots", content: "noindex" },
     { rel: "canonical", href: url },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
