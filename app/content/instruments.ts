@@ -321,8 +321,9 @@ export const instruments: Instrument[] = [
     slug: "black-les-paul-junior",
     name: "Greco EJR-82",
     kind: "guitar",
-    status: "owned",
+    status: "released",
     acquiredOn: "2025",
+    releasedOn: "2026-12-12",
     images: {
       cutout: "/instruments/black-les-paul-junior/cutout.webp",
       hanger: { x: 0.496, y: 0.136, width: 0.166 },
@@ -806,8 +807,9 @@ export const instruments: Instrument[] = [
     slug: "guild-surfliner-reference",
     name: "GUILD SURFLINER DELUXE Black Metallic",
     kind: "guitar",
-    status: "owned",
+    status: "released",
     acquiredOn: "2025",
+    releasedOn: "2026-12-12",
     images: {
       cutout: "/instruments/guild-surfliner-reference/cutout.webp",
       hanger: { x: 0.487, y: 0.15, width: 0.139 },
