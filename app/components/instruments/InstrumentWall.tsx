@@ -17,14 +17,11 @@ export default function InstrumentWall({
   instruments: Instrument[]
 }) {
   const sorted = sortByAcquired(instruments)
-  // PC では1段8本までにして段を増やす。スマホは横スクロールだと1画面に1本半しか見えないため3列で折り返す
-  const columns = Math.min(sorted.length, 8)
-
+  // スマホは横スクロールだと1画面に1本半しか見えないため3列で折り返す。
+  // PC は列幅を楽器の幅以上に保って画像が縦長に潰れないようにし、入る本数で折り返す。
+  // max-w-6xl だと1段8本に収まる
   return (
-    <ul
-      className="instrument-wall grid grid-cols-3 gap-x-3 gap-y-8 rounded-lg px-3 py-6 md:grid-cols-[repeat(var(--columns),minmax(0,1fr))] md:gap-x-6 md:gap-y-12 md:px-6 md:py-8"
-      style={{ "--columns": columns } as React.CSSProperties}
-    >
+    <ul className="instrument-wall grid grid-cols-3 gap-x-3 gap-y-8 rounded-lg px-3 py-6 md:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] md:gap-x-6 md:gap-y-12 md:px-6 md:py-8">
       {sorted.map((instrument, index) => {
         const { hanger } = instrument.images
         return (
@@ -54,7 +51,7 @@ export default function InstrumentWall({
                   // 祖先の opacity は遷移中の画像に含まれないので、薄くするのは img 自身に付ける
                   className={cn(
                     // 影を右下へ大きく落とし、壁から浮いて吊られている距離感を出す
-                    "relative z-10 h-40 w-auto rotate-(--tilt) drop-shadow-[10px_18px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none md:h-64",
+                    "relative z-10 h-40 w-auto max-w-none rotate-(--tilt) drop-shadow-[10px_18px_10px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none md:h-64",
                     instrument.status === "released" && "opacity-50",
                   )}
                   style={
